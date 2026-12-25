@@ -20,3 +20,9 @@ jobs:
           go-version-file: go.mod
       - run: go vet ./...
       - run: go test -count=1 ./...
+      # Service level test: the real releases and a real Ollama, installed by
+      # the launcher itself, with a small model.
+      - run: go run . -model qwen2.5:0.5b -check
+      - name: Release targets compile
+        if: runner.os == 'Linux'
+        run: sh scripts/release.sh
